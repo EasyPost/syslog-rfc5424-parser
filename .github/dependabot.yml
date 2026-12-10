@@ -1,0 +1,23 @@
+# Dependabot configuration: security updates only.
+# Based on base-template-repository/.github/dependabot.yml (SEC-384); same pattern as SEC-899.
+#
+# open-pull-requests-limit: 0 turns off scheduled version-update PRs.
+# Security-update PRs still open and get the labels below, including a
+# default risk label for the org "Verify Risk Assessed" required check.
+# Reviewers should change the risk label if a bump is riskier than that.
+
+version: 2
+
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "ep-sca"
+      - "ep-sca:python"
+      - "Medium Risk"
+    commit-message:
+      prefix: "chore(deps)"
+    open-pull-requests-limit: 0
